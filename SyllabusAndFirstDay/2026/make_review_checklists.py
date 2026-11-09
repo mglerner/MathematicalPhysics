@@ -11,7 +11,7 @@ the calendar generator (PCCI, WHWS, the Friday/override due-date rule),
 so the lists stay correct when assignments change. In-class problems for
 210 are not in the generator (they come from the S26 decks and Berger's
 sets, chosen per pack), so each checklist reads them from the pack's own
-notes (the `## In-class problems` section; packnotes.Notes). Rerun after
+notes (the `## Class plan` section; packnotes.Notes). Rerun after
 any generator edit or pack-notes edit:
 
     python make_review_checklists.py
@@ -116,7 +116,7 @@ def has_board_sheet(pack):
 
 
 def inclass_line(pack):
-    """The in-class review line: the problems in the pack's `## In-class problems` section."""
+    """The in-class review line: the problems in the pack's `## Class plan` section."""
     if pack is None:
         return "- [ ] In-class / group problems today: no prep pack yet, so none to list"
     notes = PN.layout(pack)["notes"]
@@ -125,7 +125,7 @@ def inclass_line(pack):
     if notes.exists():
         N = PN.Notes(notes)
         if not N.old_format:
-            where = f"the `## In-class problems` section of `{notes.relative_to(pack)}`"
+            where = f"the `## Class plan` section of `{notes.relative_to(pack)}`"
             probs = N.inclass_problems()
     line = f"- [ ] In-class / group problems today: every problem named in {where}"
     if probs:

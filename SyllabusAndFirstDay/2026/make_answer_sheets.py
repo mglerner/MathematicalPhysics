@@ -2,7 +2,7 @@
 """Write crops.json (in the pack's build folder) per prep pack (PHY 210): the solution crops the pack page shows.
 
 The PCCI's solution from Gary's key (a Discovery Exercise) or Felder's manual (a numbered
-problem); Felder's worked solution for every problem named in the notes' In-class problems
+problem); Felder's worked solution for every problem named in the notes' Class plan
 section; whatever the `Solutions:` line maps out of the pack's own PDFs; and the solution
 pages nothing claimed. shared/make_pack_html.py places each crop under its problem.
 
@@ -180,7 +180,7 @@ def render_pages(pack_dir, smap):
 def main(only=None):
     """Write crops.json (in the pack's build folder) per pack: the PCCI's solution from Gary's key (a Discovery Exercise)
     or Felder's manual (a numbered problem), Felder's worked solution for every problem named
-    in the In-class problems section, the crops the Solutions: line maps, and the solution pages
+    in the Class plan section, the crops the Solutions: line maps, and the solution pages
     nothing claimed. shared/make_pack_html.py places them under the problems on the pack page."""
     wrote = withkey = felder = cropped = 0
     bands, fbands = gary_bands(), felder_bands()

@@ -108,8 +108,15 @@ CONTENT = [
     ("Divergence theorem; Stokes' theorem", "8.9-8.10"),                    # Apr 20
     ("Conservative vector fields", "8.11"),                                 # Apr 22
     ("Introduction to Fourier series", "9.1-9.3"),                          # Apr 24
-    ("Fourier series: different periods, finite domains", "9.4"),           # Apr 27
-    ("Fourier series with complex exponentials", "9.5"),                    # Apr 29
+    # Merged 2026-11-30 (Michael: "redo the schedule as needed"; plan in reports/courses-reschedule-plan-2026-11-29.html):
+    # class 32 (Nov 30) derived both theorems and went over Quiz 3, with no worked example, no board queue and no
+    # Laplacian, so Wed Dec 2 is the theorem-practice day and one content day had to go with no flex day left.
+    # Manbir's complex-exponential day (Apr 29) folds into her 9.4 day as a short formula, as Gary ran it (S22: 9.4
+    # and 9.5 in one meeting). The freed slot is the FLEX day at Dec 9 that the class-32 slip consumed (SLIPS).
+    # The finale was kept because the wave day is the only second pass at separation of variables before a final
+    # that requires PDEs. Was: ("Fourier series: different periods, finite domains", "9.4"),
+    # ("Fourier series with complex exponentials", "9.5").
+    ("Fourier series: different periods, finite domains; the complex form", "9.4-9.5"),   # Apr 27 (+ Apr 29, merged into the pack)
     ("Intro to PDEs: the heat equation; separation of variables",
      "11.1-11.2, 11.4"),                                                    # May 1
     # Michael's fixed finale (not in S26, which never reached Fourier transforms).
@@ -133,7 +140,7 @@ PREDECESSOR_CONTENT = [
     "2026-03-06", "2026-03-09", "2026-03-13", "2026-03-23", "2026-03-25",                  # Ch 6
     "2026-03-27", "2026-03-30", "2026-04-01", "2026-04-03",                                # Ch 5 (Apr 6 merged into the Apr 1 pack, 2026-10-30)
     "2026-04-08", "2026-04-13", "2026-04-15", "2026-04-17", "2026-04-20", "2026-04-22",    # Ch 8
-    "2026-04-24", "2026-04-27", "2026-04-29",                                              # Ch 9
+    "2026-04-24", "2026-04-27",                                                            # Ch 9 (Apr 29 merged into the Apr 27 pack, 2026-11-30)
     "2026-05-01", None,                                                                    # Ch 11; finale
 ]
 PREDECESSOR_ASSESSMENT = {
@@ -147,13 +154,17 @@ PREDECESSOR_ASSESSMENT = {
 # exists). Keyed by date like QUIZZES.
 # 2026-10-30: one flex day, freed by merging the two curvilinear-coordinates days (see CONTENT), dated
 # at the slot the cylindrical/spherical day held; spent the same day by the class-21 slip (SLIPS).
-FLEX = {date(2026, 11, 11): "Flex day (freed 2026-10-30 by the curvilinear-coordinates merge)"}
-PREDECESSOR_FLEX = {date(2026, 11, 11): "2026-04-06"}
+# 2026-11-30: a second one, freed by merging the 9.4 and 9.5 days, dated at the slot the 9.5 day held; spent
+# the same day by the class-32 slip.
+FLEX = {date(2026, 11, 11): "Flex day (freed 2026-10-30 by the curvilinear-coordinates merge)",
+        date(2026, 12, 9): "Flex day (freed 2026-11-30 by the 9.4-9.5 merge)"}
+PREDECESSOR_FLEX = {date(2026, 11, 11): "2026-04-06", date(2026, 12, 9): "2026-04-29"}
 # Slips: (date of the class, +1 or -1, note); see shared/calendar_rows.py. shared/slip.py appends here.
 SLIPS = [
     (date(2026, 10, 14), -1, "a day ahead: Michael's two-day series plan put Taylor, the SymPy notebook and the crystal on Wed Oct 14 (class 14); Friday's content was covered (decided 2026-10-12 on the assumption that Wednesday lands)"),
     (date(2026, 10, 21), +1, 'ran a day long: class 17 (Wed Oct 21) became the Quiz 2 review day, so the matrix day (6.5-6.6) was taught on Mon Oct 26 as class 19; Michael 2026-10-26: a slip for now, to be clawed back over the semester'),
     (date(2026, 10, 30), +1, 'the equal-mass spring recap took the rest of class 21 for the first eigenvalue and eigenvector; Mon Nov 2 redoes the springs spelled out, the change of basis and the carts capstone (Michael, 2026-10-30); paid for by merging the polar and cylindrical/spherical days'),
+    (date(2026, 11, 30), +1, "ran a day long: class 32 (Mon Nov 30) derived the divergence theorem and Stokes' theorem and spent 25 minutes going over Quiz 3; no worked example of either theorem, no board queue, no Laplacian (teaching log). Wed Dec 2 is the practice day; paid for by merging the 9.4 and 9.5 days (Michael, 2026-11-30)"),
 ]
 assert len(PREDECESSOR_CONTENT) == len(CONTENT), "one predecessor day per CONTENT row"
 assert set(PREDECESSOR_ASSESSMENT) == set(QUIZZES), "one predecessor day per quiz"

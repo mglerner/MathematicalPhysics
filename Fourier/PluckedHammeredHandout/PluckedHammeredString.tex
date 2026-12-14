@@ -1,0 +1,421 @@
+% Reformatted (flowing) version of Michael Lerner's handwritten Earlham P360 handout
+% "Review: the plucked & hammered string" (2015), 8 pages.
+% Wording and math come from a page-for-page LaTeX version, which corrected errors on the
+% original pages 3, 4, 7 and 8 (that version's header lists the fixes). Michael, 2026-12-14: "keep my
+% wording, but feel free to reformat." Main text black; his red side notes and red words in a muted red.
+% Connectors in the source (dotted/dashed lines, arrows between parts) are drawn as real lines with
+% tikzmark (remember picture; compile pdflatex three times). Other arrows in the source become: a "<-"
+% at the start of a side note set beside the line it points
+% to, red braces with the note as the label, or a red tag (*) that the text names.
+% p7: the odd-extension step to c_n is written out (split at 0, x -> -x, f odd) and every integrand is
+% filled in (Michael, 2026-12-14: "what formula are we using for 'odd' here ... fill in the actual
+% insides of the integrals"); the red step notes are Claude's.
+% Comments "%%% source page N" mark where each handwritten page starts.
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{needspace}
+\usepackage{mathpazo}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,tikzmark}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6ex plus 0.3ex}
+\definecolor{nr}{RGB}{170,50,75}    % muted red: his red side notes and red words
+\definecolor{nb}{RGB}{25,60,120}    % dark blue: figures
+\newcommand{\rd}[1]{\textcolor{nr}{#1}}
+\newcommand{\rul}[1]{\textcolor{nr}{\underline{\textcolor{black}{#1}}}}
+\newcommand{\circled}[1]{\tikz[baseline=(c.base)]\node[draw,circle,inner sep=1pt](c){#1};}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\fr}[2]{\frac{#1}{#2}}
+\newcommand{\pa}[2]{\frac{\partial^2 #1}{\partial #2^2}}
+\newcommand{\head}[1]{\par\needspace{12\baselineskip}\bigskip{\large\bfseries #1}\par\nopagebreak\smallskip}
+% a red side note on its own, indented, with a thin red rule at the left
+\newcommand{\aside}[1]{\par\smallskip\noindent\hspace*{1.5em}%
+  {\color{nr}\vrule width 0.6pt}\hspace{0.6em}%
+  \begin{minipage}[t]{\dimexpr\linewidth-3em}\color{nr}\small #1\end{minipage}\par\smallskip}
+% #2 (main content) on the left, red note #3 on the right; #1 = left width as a fraction
+\newcommand{\besides}[3][0.58]{\par\smallskip\noindent
+  \begin{minipage}[c]{#1\linewidth}#2\end{minipage}\hfill
+  \begin{minipage}[c]{\dimexpr(1\linewidth-#1\linewidth)-1em}\color{nr}\small\raggedright #3\end{minipage}\par\smallskip}
+\newcommand{\la}{\rd{$\leftarrow$}\ }
+\newcommand{\rbr}[1]{{\color{nr}\left.\rule{0pt}{#1}\right\}}}
+\tikzset{fig/.style={nb,thick,line cap=round},lbl/.style={nb,font=\small}}
+% the plucked string at t = 0: #1 = 1 to mark l/2
+\newcommand{\pluck}[1][0]{%
+  \begin{tikzpicture}[x=1.1cm,y=1.1cm,baseline=(current bounding box.center)]
+    \draw[fig,-{Stealth}] (0,-0.1) -- (0,1.35);
+    \draw[fig,-{Stealth}] (-0.1,0) -- (3.5,0);
+    \draw[fig] (0,0) -- (1.5,0.9) -- (3,0);
+    \draw[fig,dashed,thin] (1.5,0.9) -- (1.5,0);
+    \draw[fig] (3,-0.08) -- (3,0.08);
+    \node[lbl,right] at (1.5,0.45) {$h$};
+    \node[lbl,below] at (3,-0.05) {$\ell$};
+    \node[lbl,left] at (0,1.2) {$f(x,0)$};
+    \ifnum#1=1
+      \draw[fig] (1.5,-0.08) -- (1.5,0.08);
+      \node[lbl,below] at (1.5,-0.05) {$\dfrac{\ell}{2}$};
+    \fi
+  \end{tikzpicture}}
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries Review: the plucked \& hammered string}
+\end{center}
+%%% source page 1
+\begin{itemize}
+  \item This is from Boas Ch.\,7\,\&\,13, but covers a ton of the class
+\end{itemize}
+
+\head{Topic 1}
+Given a plucked string at $t=0$:
+\begin{center}\pluck\end{center}
+what does its time evolution Look like?
+
+\rd{Strategy: \circled{1}\,Find appropriate PDE \quad \circled{2} solve in general \quad
+\circled{3} solve for these initial conditions.}
+
+From Ch.\,13, we know that we're looking for the wave equation:
+\[ \nabla^2 u = \fr{1}{v^2}\fr{\partial^2 u}{\partial t^2} \]
+Here, for $y(x,t)$, that's
+\[ \tikzmarknode{uL}{\textcolor{nr}{\underbrace{\textcolor{black}{\pa{y}{x}}}}}
+   = \tikzmarknode{uR}{\textcolor{nr}{\underbrace{\textcolor{black}{\fr{1}{v^2}\pa{y}{t}}}}} \]
+So, let's solve it via \rul{Separation of Variables} \rd{(S.o.V.)}
+\begin{itemize}
+  \item assume \ $y = X(x)\,T(t)$
+  \item plug in:
+  \[ \tikzmarknode{oL}{\textcolor{nr}{\overbrace{\textcolor{black}{\pa{y}{x} = \left[\fr{d^2X(x)}{dx^2}\right]T}}}}
+     = \tikzmarknode{oR}{\textcolor{nr}{\overbrace{\textcolor{black}{\fr{1}{v^2}\left[X\right]\fr{d^2T(t)}{dt^2}}}}} \]
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw[nr,thick,dotted] (uL.south) .. controls +(0,-0.8) and +(0,0.8) .. (oL.north);
+    \draw[nr,thick,dotted] (uR.south) .. controls +(0,-0.8) and +(0,0.8) .. (oR.north);
+  \end{tikzpicture}
+  \item \underline{separate}, i.e.\ look for $f(x)=g(t)$. To do this, divide by $y=XT$ to get
+  \besides[0.5]{%
+    \[ \fr{1}{X}\fr{d^2X}{dx^2} = \fr{1}{v^2}\fr{1}{T}\fr{d^2T}{dt^2} = -k^2 \]
+    \vspace{-1ex}
+    \[ \text{or}\quad \begin{aligned} &X'' + k^2 X = 0\\ &\ddot{T} + k^2v^2T = 0 \end{aligned} \]}
+   {\la standard S.o.V. argument: if $f(x)=g(t)$, both must be constant.
+    A 2\textsuperscript{nd} derivative prompts us to guess $k^2$ as the separation constant.
+    Future knowledge lets us guess the sign of $k^2$.}
+\end{itemize}
+
+%%% source page 2
+Those are two ODEs which we know how to solve. The solutions are sin \& cos:
+\besides[0.45]{%
+  \[ y = \left\{\begin{matrix}\sin kx\\[4pt] \cos kx\end{matrix}\right\}
+         \left\{\begin{matrix}\sin kvt\\[4pt] \cos kvt\end{matrix}\right\} \]}
+ {usually, we write $k = \dfrac{2\pi}{\lambda}$, etc.\par\medskip
+  if we picked $k^2$ instead of $-k^2$, we'd get $e^{kx}, e^{-kx}$. Here, that's physically wrong.}
+
+\underline{Now} we can look at our initial conditions.
+
+We need $y=0$ at $x=0,\ell$, so we need $\sin k\ell=0$ or $k=\dfrac{n\pi}{\ell}$, with only sin
+terms for $x$.
+\[ y = \left\{\begin{matrix}\sin\dfrac{n\pi x}{\ell}\,\sin\dfrac{n\pi vt}{\ell}\\[14pt]
+       \sin\dfrac{n\pi x}{\ell}\,\cos\dfrac{n\pi vt}{\ell}\end{matrix}\right. \]
+Now, we need to look at the fact that the string is ``plucked.''
+This means it's not moving at $t=0$, i.e.
+\[ \left.\fr{\partial y}{\partial t}\right|_{t=0} = 0 \]
+Since $\dfrac{d}{dt}(\sin t)\to\cos(t)$ and $\cos(0)\ne0$, we can discard the sin solutions:
+\[ y=\sin\fr{n\pi x}{\ell}\cos\fr{n\pi vt}{\ell} \]
+
+%%% source page 3
+Now we look at the physical form of our solution. If it had started as a sin wave, we could pick
+$n$ \& be done. It started as a triangle. So, we'll need to use a \rd{Linear combination} of our
+solution:
+\[ y=\sum_{n=1}^{\infty} b_n\sin\fr{n\pi x}{\ell}\cos\fr{n\pi vt}{\ell} \]
+And we know what we need at $t=0$ from our setup. plugging that in gives
+\besides[0.55]{%
+  \[ y_0=\sum_{n=1}^{\infty} b_n\sin\fr{n\pi x}{\ell}=f(x,0) \]}
+ {\color{black}\pluck}
+cool. Then we need the $b_n$'s. Well, that's just asking us to expand $y_0$ in a
+\rd{Fourier Series}\,!
+
+\rd{\textbf{Review:}} A Fourier series with an interval of length $2\ell$ looks like
+\besides[0.66]{%
+  \begin{align*}
+    f(x) &= \fr{a_0}{2}+a_1\cos\fr{\pi x}{\ell}+a_2\cos\fr{2\pi x}{\ell}+\cdots\\
+         &\qquad +\,b_1\sin\fr{\pi x}{\ell}+b_2\sin\fr{2\pi x}{\ell}+\cdots\\
+         &= \sum_{-\infty}^{\infty}c_n e^{in\pi x/\ell}
+  \end{align*}}
+ {\la Euler: $e^{ix}=\cos x+i\sin x$
+  \[ \cos x=\dfrac{e^{ix}+e^{-ix}}{2} \]\[ \sin x=\dfrac{e^{ix}-e^{-ix}}{2i} \]}
+\aside{Recall the \textcolor{black}{Dirichlet} conditions for when the Fourier series converges.}
+
+\needspace{18\baselineskip}
+And we find the coefficients by
+\begin{itemize}\color{nr}\small
+  \item orthogonal functions
+  \item average $\sin^2$ = average $\cos^2$ over a period $=\frac12$,
+        average $e^{in\pi x/\ell}\cdot e^{-in\pi x/\ell}=\underline{1}$
+\end{itemize}
+\besides[0.6]{%
+  \[ \begin{aligned}
+     a_n&=\fr{1}{\ell}\int\limits_{-\ell}^{\ell}f(x)\cos\fr{n\pi x}{\ell}\,dx\\[2pt]
+     b_n&=\fr{1}{\ell}\int\limits_{-\ell}^{\ell}f(x)\sin\fr{n\pi x}{\ell}\,dx
+     \end{aligned}\ \rbr{1.25cm} \]
+  \[ \begin{aligned}
+     c_n&=\fr{1}{2\ell}\int\limits_{-\ell}^{\ell}f(x)e^{-in\pi x/\ell}\,dx
+     \end{aligned}\ \rbr{0.7cm} \]}
+ {\la give same answer after using Euler, one is often much easier for certain problems.}
+
+%%% source page 4
+\head{Warm up}
+\begin{tikzpicture}[x=0.9cm,y=0.9cm,baseline=0.3cm]
+  \draw[nr,thick] (-0.6,0) -- (3.6,0);
+  \draw[nr,thick] (0,-0.4) -- (0,1.0);
+  \draw[fig] (-0.5,0.7) -- (0,0.7);
+  \draw[fig] (0,0) -- (1,0);
+  \draw[fig,dotted] (1,0) -- (1,0.7);
+  \draw[fig] (1,0.7) -- (2,0.7);
+  \draw[fig,dotted] (2,0.7) -- (2,0);
+  \draw[fig] (2,0) -- (3,0);
+  \draw[fig,dotted] (3,0) -- (3,0.7);
+  \draw[fig] (3,0.7) -- (3.6,0.7);
+  \draw[fig] (1,-0.08) -- (1,0.08);
+  \draw[fig] (2,-0.08) -- (2,0.08);
+  \node[lbl,below] at (1,-0.05) {$\ell$};
+  \node[lbl,below] at (2,-0.05) {$2\ell$};
+\end{tikzpicture}
+\ $=f(x)$. What are the $c_n$'s?
+\begin{align*}
+  c_n &= \fr{1}{2\ell}\int\limits_0^{\ell}0\cdot dx+\fr{1}{2\ell}\int\limits_{\ell}^{2\ell}1\cdot e^{-in\pi x/\ell}\,dx\\
+      &= \fr{1}{2\ell}\left.\fr{e^{-in\pi x/\ell}}{-in\pi/\ell}\right|_{\ell}^{2\ell}
+       = \fr{1}{-2in\pi}\Bigl(\textcolor{nr}{\underbrace{\textcolor{black}{e^{-2in\pi}}}_{\substack{\theta=2\pi n\\ \text{gives 1}}}}
+         -\textcolor{nr}{\underbrace{\textcolor{black}{e^{-in\pi}}}_{\substack{\theta=n\pi\text{ is}\\ \text{same as }\theta=-n\pi}}}\Bigr)\\
+      &= \tikzmarknode{star}{\fr{1}{-2in\pi}\Bigl(1-e^{in\pi}\Bigr)}\\
+      &= \left\{\begin{array}{@{}ll@{}}0 & \text{if $n$ is even and not zero}\\[10pt]
+         \dfrac{-1}{in\pi} & \text{if $n$ is odd}\end{array}\right.
+\end{align*}
+for $n=0$, \tikzmark{zz}\hspace{1.2em}turns into $\dfrac{0}{0}$ and we must evaluate the integral directly:
+\begin{tikzpicture}[remember picture,overlay]
+  \draw[nb,thick,-{Stealth}] ([xshift=0.6em,yshift=0.6em]pic cs:zz) .. controls +(0,2.5) and +(-1.2,-0.3) .. ([xshift=-1.6em]star.west);
+\end{tikzpicture}
+\[ c_0=\fr{1}{2\ell}\int\limits_{\ell}^{2\ell}dx=\fr12 \]
+As expected,
+\begin{itemize}
+  \item $c_0=\frac12$ \quad so the series is shifted up vertically
+  \item $c_{\text{even}}=\cos$ terms $=0$ \ since our function, minus its average $\frac12$, is odd
+  \item $c_{\text{odd}}\propto\dfrac1n$\,, which matches our discussion of derivatives. For
+    something like
+    \tikz[nb,thick,baseline=-2pt,x=1cm,y=1cm]\draw (0,0) -- (0.3,0.35) -- (0.6,0) -- (0.9,0.35) -- (1.2,0) -- (1.5,0.35) -- (1.8,0);
+    \ we'll expect $\dfrac{1}{n^2}$, which should make the series converge \underline{and} have a
+    derivative like $\dfrac1n$ that will also make the series converge.
+\end{itemize}
+
+%%% source page 5
+\head{Now, back to the topic at hand.}
+First, we must write out what $f(x,0)$ is
+\begin{center}
+\begin{tikzpicture}[x=1.4cm,y=1.4cm]
+  \draw[fig,-{Stealth}] (0,-0.1) -- (0,1.3);
+  \draw[fig,-{Stealth}] (-0.1,0) -- (3.4,0);
+  \draw[fig] (0,0) -- (1.5,0.9) -- (3,0);
+  \draw[fig,dashed,thin] (1.5,0.9) -- (1.5,0);
+  \draw[fig] (1.5,-0.08) -- (1.5,0.08);
+  \draw[fig] (3,-0.08) -- (3,0.08);
+  \node[lbl,right] at (1.5,0.4) {$h$};
+  \node[lbl,below] at (1.5,-0.05) {$\dfrac{\ell}{2}$};
+  \node[lbl,below] at (3,-0.05) {$\ell$};
+  \node[nb,anchor=west] (L) at (-1.9,1.05) {$y=\dfrac{2h}{\ell}x$};
+  \draw[nb,thick,-{Stealth[length=2.5mm]}] (L.south) to[bend right=20] (0.6,0.38);
+  \node[nb,anchor=west] (R) at (3.3,0.95) {$y=-\dfrac{2h}{\ell}x+2h$};
+  \draw[nb,thick,-{Stealth[length=2.5mm]}] (R.west) to[bend right=15] (2.35,0.42);
+\end{tikzpicture}
+\end{center}
+We could use sin \& cos, or we could use the exponential form, the $c_n$'s.
+Let's do the easiest thing: first, we recall that we \rd{only} care about getting things right
+from $0\to\ell$. That means we could define $f(x)$ to be whatever we want elsewhere, as long as we
+end up with a periodic function that behaves correctly from $0\to\ell$.
+\aside{recall, we can use a Fourier \underline{Transform} for non-periodic functions by letting the
+period go to $\infty$}
+This was useful when we cleverly chose an \rd{even} form to expand with
+\[ \underset{\text{even on }-\ell\to\ell}{f(x)}\qquad
+   \left\{\begin{aligned} a_n&=\fr2\ell\int\limits_0^{\ell}f(x)\cos\fr{n\pi x}{\ell}\,dx\\
+   b_n&=0\end{aligned}\right. \]
+or an \rd{odd} form to expand with
+\[ \underset{\text{odd on }-\ell\to\ell}{f(x)}\qquad
+   \left\{\begin{aligned} a_n&=0\\
+   b_n&=\fr2\ell\int\limits_0^{\ell}f(x)\sin\fr{n\pi x}{\ell}\,dx\end{aligned}\right. \]
+We could do \rul{either} if we wanted, but the ``more natural'' looking one will converge more
+quickly. Our given $f(x,t=0)$ sure looks like a sin function, so let's pick the case where we need
+the $b_n$'s:
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=1.1cm]
+  \draw[fig] (0,-1.1) -- (0,1.1);
+  \draw[fig] (-3.4,0) -- (3.4,0);
+  \draw[fig] (-3,-0.08) -- (-3,0.08);
+  \draw[fig] (3,-0.08) -- (3,0.08);
+  \draw[fig] (0,0) -- (1.5,0.8) -- (3,0);
+  \draw[fig,dashed,thin] (1.5,0.8) -- (1.5,0);
+  \draw[nr,thick] (-3,0) -- (-1.5,-0.8) -- (0,0);
+  \draw[fig,dashed,thin] (-1.5,0) -- (-1.5,-0.8);
+  \node[lbl,right] at (1.5,0.4) {$h$};
+  \node[lbl,left] at (-1.5,-0.4) {$h$};
+  \node[lbl,above] at (-3,0.05) {$-\ell$};
+  \node[lbl,above] at (3,0.05) {$\ell$};
+  \draw[nb,thick,decorate,decoration={brace,mirror,amplitude=5pt}] (-3,-1.25) -- (3,-1.25)
+    node[midway,below=5pt,lbl] {$2\ell$};
+\end{tikzpicture}
+\end{center}
+and thus expand it in a \rd{Fourier sin series}\,:
+\[ b_n=\fr{2}{\ell}\int\limits_0^{\ell}f(x)\sin\fr{n\pi x}{\ell}\,dx \]
+
+%%% source page 6
+\needspace{14\baselineskip}
+\besides[0.42]{%
+  \[ b_n=\fr2\ell\int\limits_0^{\ell}f(x)\sin\fr{n\pi x}{\ell} \]}
+ {\la From $0\to\ell/2$, $f(x,0)=\dfrac{2h}{\ell}x$\par\smallskip
+  \hphantom{$\leftarrow$}\ \tikzmarknode{n2}{From $\ell/2\to\ell$, $f(x,0)=-\dfrac{2h}{\ell}x+2h$}}
+\[ =\fr2\ell\int\limits_0^{\ell/2}\fr{2h}{\ell}x\sin\fr{n\pi x}{\ell}
+   -\fr2\ell\int\limits_{\ell/2}^{\ell}\tikzmarknode{i2}{\fr{2h}{\ell}x}\sin\fr{n\pi x}{\ell}
+   +\fr2\ell\int\limits_{\ell/2}^{\ell}\tikzmarknode{i3}{2h}\sin\fr{n\pi x}{\ell} \]
+\begin{tikzpicture}[remember picture,overlay]
+  \draw[nr,thick,-{Stealth}] ([xshift=-3em]n2.south) to[bend right=20] ([yshift=2pt]i2.north);
+  \draw[nr,thick,-{Stealth}] ([xshift=2em]n2.south) .. controls +(0,-0.7) and +(0,0.8) .. ([yshift=2pt]i3.north);
+\end{tikzpicture}
+{\color{nr}\small
+\begin{align*}
+  \int x\sin ax:\ u=x,\ dv=\sin(ax)\,dx\Rightarrow uv-\int v\,du
+     &=\fr{-x\cos(ax)}{a}+\int\fr{\cos(ax)}{a}du\\[-2pt]
+  du=dx\quad v=-\dfrac{\cos(ax)}{a}\hspace{3em}
+     &=\fr{-x\cos ax}{a}+\fr{\sin(ax)}{a^2}=\fr{\sin(ax)-ax\cos(ax)}{a^2}
+\end{align*}}
+so we get, using $a=n\pi/\ell$,
+\begin{multline*}
+  \fr2\ell\left\{\fr{2h}{\ell}\left[\fr{\sin\fr{n\pi x}{\ell}-\fr{n\pi x}{\ell}\cos\fr{n\pi x}{\ell}}{n^2\pi^2/\ell^2}\right]_0^{\ell/2}
+  -\fr{2h}{\ell}\left[\fr{\sin\fr{n\pi x}{\ell}-\fr{n\pi x}{\ell}\cos\fr{n\pi x}{\ell}}{n^2\pi^2/\ell^2}\right]_{\ell/2}^{\ell}\right.\\
+  \left.{}+2h\left[-\fr{\ell}{n\pi}\cos\fr{n\pi x}{\ell}\right]_{\ell/2}^{\ell}\right\}
+\end{multline*}
+\rd{Let's draw some pictures:}
+\begin{center}
+\begin{tikzpicture}[x=0.75cm,y=0.75cm,nr,thick]
+  % sine
+  \draw (0,-1.3) -- (0,1.5);
+  \draw (-0.4,0) -- (4.5,0);
+  \draw (0,0) sin (1,1) cos (2,0) sin (3,-1) cos (4,0);
+  \foreach \x in {1,2,3,4} \draw (\x,-0.07) -- (\x,0.07);
+  \node[font=\small,above] at (1,1) {$\pi/2$};
+  \node[font=\small,above right] at (2,0) {$\pi$};
+  \node[font=\small,below] at (3,-1) {$3\pi/2$};
+  \node[font=\small,above] at (4,0) {$2\pi$};
+  \node[font=\small,anchor=west] at (2.6,1.2) {$\sin\frac{n\pi}{2}$};
+  % cosine
+  \begin{scope}[xshift=5.2cm]
+    \draw (0,-1.3) -- (0,1.5);
+    \draw (-0.4,0) -- (4.5,0);
+    \draw (0,1) cos (1,0) sin (2,-1) cos (3,0) sin (4,1);
+    \node[font=\small,anchor=west] at (0.2,1.2) {cos};
+  \end{scope}
+  \node[anchor=west,font=\normalsize] at (12.8,0.2)
+    {\begin{tabular}{@{}l@{}}so $\sin(n\pi)=0$\\[4pt]
+     $\cos(n\pi)=\left\{\begin{matrix}1 & n\text{ even}\\ -1 & n\text{ odd}\end{matrix}\right\}$\end{tabular}};
+\end{tikzpicture}
+\end{center}
+\begin{align*}
+  &=4h\Biggl\{\fr{\sin\fr{n\pi}{2}-\fr{n\pi}{2}\cos\fr{n\pi}{2}-0-0}{n^2\pi^2}
+    +\fr{-\sin n\pi+n\pi\cos n\pi+\sin\fr{n\pi}{2}-\fr{n\pi}{2}\cos\fr{n\pi}{2}}{n^2\pi^2}\\
+  &\hspace{6em}-\fr{\cos n\pi-\cos\fr{n\pi}{2}}{n\pi}\Biggr\}\\
+  &=\fr{4h}{n^2\pi^2}\left\{2\sin\fr{n\pi}{2}
+    \textcolor{nr}{\underline{\textcolor{black}{{}-n\pi\cos\fr{n\pi}{2}}}}\
+    \textcolor{nr}{\underset{\to0}{\textcolor{black}{-\sin n\pi}}}\
+    \textcolor{nr}{\underline{\underline{\textcolor{black}{{}+n\pi\cos n\pi}}}}\
+    \textcolor{nr}{\underline{\underline{\textcolor{black}{{}-n\pi\cos n\pi}}}}\
+    \textcolor{nr}{\underline{\textcolor{black}{{}+n\pi\cos\fr{n\pi}{2}}}}\right\}\\
+  &=\fr{8h}{n^2\pi^2}\sin\fr{n\pi}{2} \qquad \text{where the sin goes $+1,0,-1,0,+1,0,\dots$} \qquad \text{so}
+\end{align*}
+\[ f(x,0)=\fr{8h}{\pi^2}\left(\sin\fr{\pi x}{\ell}-\fr1{3^2}\sin\fr{3\pi x}{\ell}+\fr1{5^2}\sin\fr{5\pi x}{\ell}\cdots\right) \]
+\rd{which we plotted w/ Python.} Note that our final answer was
+\begin{align*}
+  y&=\sum_{n=1}^{\infty}b_n\sin\fr{n\pi x}{\ell}\cos\fr{n\pi vt}{\ell}\\
+   &=\fr{8h}{\pi^2}\left(\sin\fr{\pi x}{\ell}\cos\fr{\pi vt}{\ell}-\fr1{3^2}\sin\fr{3\pi x}{\ell}\cos\fr{3\pi vt}{\ell}
+     +\fr1{5^2}\sin\fr{5\pi x}{\ell}\cos\fr{5\pi vt}{\ell}\cdots\right)
+\end{align*}
+
+%%% source page 7
+\head{Now, what if we had chosen to find the $c_n$'s?}
+We expand the same \rd{odd} version of $f$ on $-\ell\to\ell$, so $f(-x)=-f(x)$:
+\begin{align*}
+  c_n&=\fr1{2\ell}\int\limits_{-\ell}^{\ell}f(x)e^{-in\pi x/\ell}dx\\
+     &=\fr1{2\ell}\int\limits_0^{\ell}f(x)e^{-in\pi x/\ell}dx+\fr1{2\ell}\int\limits_{-\ell}^{0}f(x)e^{-in\pi x/\ell}dx
+     && \rd{\text{split at } 0}\\
+     &=\fr1{2\ell}\int\limits_0^{\ell}f(x)e^{-in\pi x/\ell}dx+\fr1{2\ell}\int\limits_0^{\ell}f(-x)e^{in\pi x/\ell}dx
+     && \rd{x\to-x \text{ in the second}}\\
+     &=\fr1{2\ell}\int\limits_0^{\ell}f(x)\Bigl(e^{-in\pi x/\ell}-e^{in\pi x/\ell}\Bigr)dx
+     && \rd{\text{odd: } f(-x)=-f(x)}\\[1ex]
+     &=\fr1{2\ell}\int\limits_0^{\ell/2}\fr{2h}{\ell}x\Bigl(e^{-in\pi x/\ell}-e^{in\pi x/\ell}\Bigr)dx
+     -\fr1{2\ell}\int\limits_{\ell/2}^{\ell}\fr{2h}{\ell}x\Bigl(e^{-in\pi x/\ell}-e^{in\pi x/\ell}\Bigr)dx\\
+     &\qquad+\fr1{2\ell}\int\limits_{\ell/2}^{\ell}2h\Bigl(e^{-in\pi x/\ell}-e^{in\pi x/\ell}\Bigr)dx
+     && \rd{\text{the two pieces of } f(x,0)}
+\end{align*}
+{\color{nr}\small
+\begin{align*}
+  \int xe^{ax}dx:\ u=x,\ dv=e^{ax}dx\Big\}\!\to
+    \underset{\substack{\big\downarrow\\[2pt] a=\mp i\pi n/\ell}}{\fr{xe^{ax}}{a}}-\fr1a\int e^{ax}dx
+    &=\fr{xe^{ax}}{a}-\fr1{a^2}e^{ax}=\fr{e^{ax}(ax-1)}{a^2}\\
+  du=dx,\ v=\dfrac{e^{ax}}{a}\hspace{12em}&
+\end{align*}}
+so
+\begin{align*}
+  c_n&=-\fr{h}{\ell^2}\,\fr{\ell^2}{\pi^2n^2}\left(-\fr{i\pi n}{\ell}x-1\right)e^{-in\pi x/\ell}\Bigr|_0^{\ell/2}
+     +\fr{h}{\ell^2}\,\fr{\ell^2}{\pi^2n^2}\left(\fr{i\pi n}{\ell}x-1\right)e^{in\pi x/\ell}\Bigr|_0^{\ell/2}
+\\ &\hspace{6em}+\cdots\ \text{etc.}\\
+     &=-\fr{4ih}{n^2\pi^2}\sin\fr{n\pi}{2}=-\fr{i}{2}\,b_n
+\end{align*}
+Then re-combine w/ Euler. As always, the integrals are easier, we add a step of algebra, and Euler,
+to recover the same answer.
+
+%%% source page 8
+\newpage
+\head{And, finally, what if we wanted a ``hammered'' string, i.e.\ a piano?}
+In that case, we'd give our initial conditions in terms of the \rul{velocities} at $t=0$, i.e.\
+we'd call
+\[ \tikzmarknode{V1}{\rd{V(x)}}=\fr{\partial y}{\partial t}=f(x) \qquad \text{the initial conditions.} \]
+Then, we'd discard the $\cos\Bigl(\dfrac{n\pi vt}{\ell}\Bigr)$ solutions from
+\besides[0.45]{%
+  \[ y=\left\{\begin{matrix}\sin\dfrac{n\pi x}{\ell}\,\sin\dfrac{n\pi vt}{\ell}\\[14pt]
+     \sin\dfrac{n\pi x}{\ell}\,\cos\dfrac{n\pi vt}{\ell}\end{matrix}\right. \]}
+ {(we still keep the string fixed at $x=0$, $x=\ell$, so we still only want the
+  $\sin\frac{n\pi x}{\ell}$ terms)}
+\needspace{16\baselineskip}
+We then write a linear combination of solutions to match our initial conditions:
+\begin{align*}
+  y&=\sum_{n=1}^{\infty}B_n\sin\fr{n\pi x}{\ell}\sin\fr{n\pi vt}{\ell}\\
+  \fr{\partial y}{\partial t}&=\sum_{n=1}^{\infty}B_n\fr{n\pi v}{\ell}\sin\fr{n\pi x}{\ell}\cos\fr{n\pi vt}{\ell}\\
+  \left(\fr{\partial y}{\partial t}\right)_{t=0}&=\sum_{n=1}^{\infty}B_n\fr{n\pi v}{\ell}\sin\fr{n\pi x}{\ell}
+    \ \tikzmarknode{eq}{\equiv}\
+    \sum_{n=1}^{\infty}b_n\sin\fr{n\pi x}{\ell}=\tikzmarknode{V2}{\rd{V(x)}}
+\end{align*}
+\vspace{2ex}
+\aside{\tikzmark{hey}hey, look, that's just a Fourier sin series with coefficients $B_n\frac{n\pi v}{\ell}$.
+Let's define that to be $b_n$ for a standard format!}
+\begin{tikzpicture}[remember picture,overlay]
+  \path ([yshift=2.2ex]pic cs:hey) coordinate (hy) (eq |- hy) coordinate (hz); \draw[nr,thick,-{Stealth}] (hz) -- ([yshift=-2pt]eq.south);
+  \draw[nr,thick,dashed,-{Stealth},rounded corners=12pt] (V1.west) -- ([xshift=1.4cm]current page.west |- V1.west) -- ([xshift=1.4cm,yshift=-0.55cm]current page.west |- V2.south) -- ([yshift=-0.55cm]V2.south) -- ([yshift=-1pt]V2.south);
+\end{tikzpicture}
+As an example, on the Homework, you found the $b_n$'s for
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=1.1cm]
+  \draw[fig,-{Stealth}] (0,-0.15) -- (0,1.45);
+  \draw[fig,-{Stealth}] (-0.1,0) -- (4.0,0);
+  \draw[nr,thick] (0,0) -- (1.2,0);
+  \draw[nr,thick,dashed] (1.2,0) -- (1.2,0.75);
+  \draw[nr,thick] (1.2,0.75) -- (2.4,0.75);
+  \draw[nr,thick,dashed] (2.4,0.75) -- (2.4,0);
+  \draw[nr,thick] (2.4,0) -- (3.6,0);
+  \draw[fig] (1.8,-0.08) -- (1.8,0.08);
+  \draw[fig] (3.6,-0.08) -- (3.6,0.08);
+  \draw[nr,thick,decorate,decoration={brace,amplitude=4pt}] (1.2,0.9) -- (2.4,0.9)
+    node[midway,above=4pt,font=\small] {$2w$};
+  \node[lbl,right] at (2.4,0.4) {$h$};
+  \node[lbl,below] at (1.8,-0.05) {$\ell/2$};
+  \node[lbl,below] at (3.6,-0.05) {$\ell$};
+  \node[lbl,left] at (0,1.3) {$V(x)$};
+  \node[lbl,right] at (4.0,0) {$x$};
+\end{tikzpicture}
+\end{center}
+and got
+\[ y=\fr{4h\ell}{\pi^2 v}\biggl(\sin\fr{\pi w}{\ell}\sin\fr{\pi x}{\ell}\sin\fr{\pi vt}{\ell}
+   \;\textcolor{nr}{\overbrace{\textcolor{black}{\textcolor{nr}{\underbrace{\textcolor{black}{-\fr19\sin\fr{3\pi w}{\ell}}}_{\mathclap{\substack{\text{note that $B_n$ has a sin in it, but}\\ \text{is still constant}}}}}\,\sin\fr{3\pi x}{\ell}\,\sin\fr{3\pi vt}{\ell}}}^{\text{the $b_n$'s now contain the $B_n$ stuff}}}+\cdots\quad\biggr) \]
+\end{document}
